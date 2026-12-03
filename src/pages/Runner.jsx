@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import CodeEditor from '../components/CodeEditor';
 import SiteHeader from '../components/SiteHeader';
-import { ExternalIcon, PlayIcon, StopIcon, TerminalIcon } from '../components/icons';
+import { ExternalIcon, PlayIcon, SparkleIcon, StopIcon, TerminalIcon } from '../components/icons';
 import { COMPILER_LANGUAGES, FRONTEND_LANGUAGES } from '../data/languages';
+import { annotateCode } from '../lib/annotate';
 import { fakeDecrypt, fakeEncrypt } from '../lib/armor';
 import { runOnJudge0 } from '../lib/judge0';
 import { toolHref } from '../lib/router';
@@ -120,6 +121,20 @@ export default function Runner({ language }) {
     showToast('已恢复示例代码');
   };
 
+  const annotate = () => {
+    if (!code.trim()) {
+      showToast('请先输入代码');
+      return;
+    }
+    const outcome = annotateCode(code, language.editor);
+    if (!outcome.count) {
+      showToast('未识别到可注释的代码结构');
+      return;
+    }
+    setCode(outcome.code);
+    showToast(`已生成 ${outcome.count} 条中文注释`);
+  };
+
   const copyCode = async () => {
     try {
       await navigator.clipboard.writeText(code);
@@ -201,6 +216,15 @@ export default function Runner({ language }) {
                 {language.name}
               </span>
               <span className="spacer" />
+              <button
+                type="button"
+                className="ghost-btn ai-btn"
+                onClick={annotate}
+                title="根据代码结构自动生成中文注释"
+              >
+                <SparkleIcon />
+                AI 注释
+              </button>
               <button type="button" className="ghost-btn" onClick={copyCode}>
                 复制
               </button>

@@ -18,6 +18,7 @@ import { pascal } from '@codemirror/legacy-modes/mode/pascal';
 import { erlang } from '@codemirror/legacy-modes/mode/erlang';
 import { d } from '@codemirror/legacy-modes/mode/d';
 import { octave } from '@codemirror/legacy-modes/mode/octave';
+import { r } from '@codemirror/legacy-modes/mode/r';
 import { groovy } from '@codemirror/legacy-modes/mode/groovy';
 import { haskell } from '@codemirror/legacy-modes/mode/haskell';
 import { fSharp, oCaml } from '@codemirror/legacy-modes/mode/mllike';
@@ -79,6 +80,8 @@ export function languageExtension(id) {
       return legacy(d);
     case 'octave':
       return legacy(octave);
+    case 'r':
+      return legacy(r);
     case 'groovy':
       return legacy(groovy);
     case 'haskell':

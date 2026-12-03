@@ -107,5 +107,20 @@ export default function CodeEditor({ languageId, initialCode, onChange, onRun })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [languageId]);
 
+  // 外部修改代码（例如 AI 自动注释）时同步到编辑器
+  useEffect(() => {
+    const view = viewRef.current;
+    if (!view) return;
+    const next = initialCode ?? '';
+    const current = view.state.doc.toString();
+    if (current === next) return;
+
+    const anchor = Math.min(view.state.selection.main.anchor, next.length);
+    view.dispatch({
+      changes: { from: 0, to: current.length, insert: next },
+      selection: { anchor },
+    });
+  }, [initialCode]);
+
   return <div className="editor-host" ref={hostRef} />;
 }

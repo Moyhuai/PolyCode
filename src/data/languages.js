@@ -416,6 +416,24 @@ for i in range(1, 6):
 `,
   },
   {
+    id: 'r',
+    name: 'R 语言',
+    monogram: 'R',
+    color: '#276dc3',
+    fileext: 'r',
+    judge0Id: 99,
+    version: '4.4.1',
+    tagline: '在线运行、编译调试 R 语言代码',
+    editor: 'r',
+    category: 'compiler',
+    snippet: `cat("Hello, PolyCode!\\n")
+
+for (i in 1:5) {
+  cat(i, " 的平方是 ", i * i, "\\n")
+}
+`,
+  },
+  {
     id: 'd',
     name: 'D 语言',
     monogram: 'D',

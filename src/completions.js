@@ -24,6 +24,7 @@ const KEYWORDS = {
     'echo print if else elseif foreach as for while do switch case default break continue function return class new public private protected static abstract interface extends implements use namespace trait array list isset empty unset die exit require include try catch finally throw match fn global const',
   ruby:
     'def end if elsif else unless while until for in do then return class module require require_relative begin rescue ensure raise yield self nil true false and or not case when',
+  r: 'if else repeat while function for in next break return switch library require TRUE FALSE NULL NA NaN Inf invisible',
 };
 
 /* 各语言常用内置函数 / 标准库，格式：[名称, 中文说明, 签名] */
@@ -216,6 +217,54 @@ const BUILTINS = {
     ['strip', '去除首尾空白', 's.strip'],
     ['rand', '随机数', 'rand(100)'],
   ],
+  r: [
+    ['print', '输出内容', 'print(x)'],
+    ['cat', '拼接并输出内容', 'cat(..., sep = " ")'],
+    ['paste', '拼接字符串', 'paste(..., sep = " ")'],
+    ['paste0', '无分隔符拼接字符串', 'paste0(...)'],
+    ['c', '创建向量', 'c(...)'],
+    ['list', '创建列表', 'list(...)'],
+    ['data.frame', '创建数据框', 'data.frame(...)'],
+    ['matrix', '创建矩阵', 'matrix(data, nrow, ncol)'],
+    ['factor', '转换为因子', 'factor(x)'],
+    ['seq', '生成序列', 'seq(from, to, by)'],
+    ['rep', '重复元素', 'rep(x, times)'],
+    ['length', '获取长度', 'length(x)'],
+    ['sum', '求和', 'sum(x)'],
+    ['mean', '求平均值', 'mean(x)'],
+    ['median', '求中位数', 'median(x)'],
+    ['sd', '求标准差', 'sd(x)'],
+    ['min', '取最小值', 'min(x)'],
+    ['max', '取最大值', 'max(x)'],
+    ['round', '四舍五入', 'round(x, digits)'],
+    ['abs', '取绝对值', 'abs(x)'],
+    ['sqrt', '平方根', 'sqrt(x)'],
+    ['sort', '排序', 'sort(x)'],
+    ['order', '返回排序索引', 'order(x)'],
+    ['rev', '反转顺序', 'rev(x)'],
+    ['unique', '去除重复值', 'unique(x)'],
+    ['which', '返回满足条件的下标', 'which(condition)'],
+    ['head', '查看前几行', 'head(x, n = 6)'],
+    ['tail', '查看后几行', 'tail(x, n = 6)'],
+    ['sapply', '对每个元素应用函数', 'sapply(x, FUN)'],
+    ['lapply', '返回列表形式的映射结果', 'lapply(x, FUN)'],
+    ['apply', '按行或列应用函数', 'apply(x, margin, FUN)'],
+    ['is.na', '判断是否为缺失值', 'is.na(x)'],
+    ['as.numeric', '转换为数值型', 'as.numeric(x)'],
+    ['as.character', '转换为字符型', 'as.character(x)'],
+    ['names', '获取或设置名称', 'names(x)'],
+    ['nrow', '获取行数', 'nrow(df)'],
+    ['ncol', '获取列数', 'ncol(df)'],
+    ['read.csv', '读取 CSV 文件', 'read.csv(file)'],
+    ['write.csv', '写入 CSV 文件', 'write.csv(x, file)'],
+    ['lm', '拟合线性回归模型', 'lm(formula, data)'],
+    ['summary', '查看统计摘要', 'summary(x)'],
+    ['plot', '绘制散点图', 'plot(x, y)'],
+    ['hist', '绘制直方图', 'hist(x)'],
+    ['setwd', '设置工作目录', 'setwd("path")'],
+    ['getwd', '获取工作目录', 'getwd()'],
+    ['library', '加载扩展包', 'library(package)'],
+  ],
 };
 
 /* 关键字对应的常用语法模板，选中后直接生成结构 */
@@ -305,6 +354,12 @@ const SNIPPETS = {
     class: 'class ${1:Name}\n  def initialize(${2:args})\n    ${3}\n  end\nend',
     until: 'until ${1:condition}\n  ${2}\nend',
   },
+  r: {
+    for: 'for (${1:i} in ${2:1:10}) {\n  ${3}\n}',
+    if: 'if (${1:condition}) {\n  ${2}\n}',
+    while: 'while (${1:condition}) {\n  ${2}\n}',
+    function: '${1:name} <- function(${2:args}) {\n  ${3}\n}',
+  },
 };
 
 /* 不覆盖关键字的额外片段 */
@@ -361,6 +416,20 @@ const EXTRA_SNIPPETS = {
   ruby: [
     { label: 'getsline', detail: '读取标准输入', apply: '${1:input} = gets.chomp' },
     { label: 'map', detail: '映射生成新数组', apply: '${1:items}.map { |${2:item}| ${3:item} }' },
+  ],
+  r: [
+    { label: 'cat', detail: '拼接并输出', apply: 'cat("${1:文本}", ${2:value}, "\\n")' },
+    {
+      label: 'readline',
+      detail: '读取一行标准输入',
+      apply: '${1:input} <- readline(prompt = "${2:请输入：}")',
+    },
+    {
+      label: 'dataframe',
+      detail: '创建数据框',
+      apply: '${1:df} <- data.frame(${2:column} = c(${3:values}))',
+    },
+    { label: 'sapply', detail: '映射处理向量', apply: 'sapply(${1:items}, function(${2:x}) ${3:x})' },
   ],
 };
 

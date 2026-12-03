@@ -787,6 +787,21 @@ a {
   cursor: not-allowed;
 }
 
+.ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-color: rgba(167, 139, 250, 0.42);
+  background: linear-gradient(100deg, rgba(109, 139, 255, 0.18), rgba(46, 230, 200, 0.12));
+  color: #cdd9ff;
+}
+
+.ai-btn:hover:not(:disabled) {
+  border-color: rgba(167, 139, 250, 0.72);
+  background: linear-gradient(100deg, rgba(109, 139, 255, 0.3), rgba(46, 230, 200, 0.2));
+  color: #fff;
+}
+
 .editor-host {
   flex: 1;
   min-height: 0;
@@ -1279,6 +1294,7 @@ a {
     gap: 6px;
   }
 
+  .pane-head,
   .pane-foot {
     flex-wrap: wrap;
   }
