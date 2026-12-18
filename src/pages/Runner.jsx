@@ -381,7 +381,7 @@ export default function Runner({ language }) {
         </div>
 
         <p className="runner-note">
-          代码在 Judge0 CE 公共沙箱中执行，公共接口有频率限制；请勿在代码或输入中填写密码、密钥等敏感信息。
+          公共执行接口有频率限制，请勿在代码或输入中填写密码、密钥等敏感信息。
         </p>
       </main>
 

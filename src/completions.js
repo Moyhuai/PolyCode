@@ -25,6 +25,7 @@ const KEYWORDS = {
   ruby:
     'def end if elsif else unless while until for in do then return class module require require_relative begin rescue ensure raise yield self nil true false and or not case when',
   r: 'if else repeat while function for in next break return switch library require TRUE FALSE NULL NA NaN Inf invisible',
+  sql: 'SELECT FROM WHERE GROUP BY ORDER HAVING LIMIT OFFSET INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE ALTER DROP INDEX VIEW PRIMARY KEY FOREIGN REFERENCES NOT NULL UNIQUE DEFAULT AUTO_INCREMENT ENGINE CHARSET DISTINCT JOIN LEFT RIGHT INNER OUTER ON AS AND OR IN BETWEEN LIKE IS EXISTS UNION ALL CASE WHEN THEN ELSE END ASC DESC',
 };
 
 /* 各语言常用内置函数 / 标准库，格式：[名称, 中文说明, 签名] */
@@ -264,6 +265,20 @@ const BUILTINS = {
     ['setwd', '设置工作目录', 'setwd("path")'],
     ['getwd', '获取工作目录', 'getwd()'],
     ['library', '加载扩展包', 'library(package)'],
+  ],
+  sql: [
+    ['COUNT', '统计行数', 'COUNT(*)'],
+    ['SUM', '求和', 'SUM(column)'],
+    ['AVG', '求平均值', 'AVG(column)'],
+    ['MAX', '取最大值', 'MAX(column)'],
+    ['MIN', '取最小值', 'MIN(column)'],
+    ['ROUND', '四舍五入', 'ROUND(value, digits)'],
+    ['IFNULL', '空值替换为指定值', 'IFNULL(value, fallback)'],
+    ['COALESCE', '返回第一个非空值', 'COALESCE(a, b, c)'],
+    ['NOW', '当前日期时间', 'NOW()'],
+    ['LENGTH', '字符串长度', 'LENGTH(text)'],
+    ['UPPER', '转为大写', 'UPPER(text)'],
+    ['LOWER', '转为小写', 'LOWER(text)'],
   ],
 };
 

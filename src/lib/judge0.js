@@ -3,6 +3,7 @@
 // 接口地址与请求参数经过伪加密/混淆处理，返回结构对齐菜鸟工具：{ output, errors }
 
 import { buildExecutionUrl, createSignature } from './armor';
+import { mysqlToSqlite } from './sqlCompat';
 
 const JUDGE0_TIMEOUT = 65_000;
 
@@ -31,7 +32,7 @@ export async function runOnJudge0({ language, source, stdin = '', signal }) {
 
   try {
     const payload = JSON.stringify({
-      source_code: encodeBase64(source),
+      source_code: encodeBase64(language.compat === 'mysql' ? mysqlToSqlite(source) : source),
       language_id: language.judge0Id,
       stdin: encodeBase64(stdin),
     });

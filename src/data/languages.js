@@ -681,6 +681,46 @@ FROM (
 `,
   },
   {
+    id: 'mysql',
+    name: 'MySQL',
+    monogram: 'My',
+    color: '#4479a1',
+    fileext: 'sql',
+    judge0Id: 82,
+    compat: 'mysql',
+    version: 'MySQL 8.0 语法',
+    tagline: '在线运行 MySQL 查询语句',
+    editor: 'sql',
+    category: 'compiler',
+    snippet: `-- 创建数据表（MySQL 语法）
+CREATE TABLE \`users\` (
+  \`id\` INT AUTO_INCREMENT PRIMARY KEY,
+  \`name\` VARCHAR(32) NOT NULL,
+  \`city\` VARCHAR(32) DEFAULT '上海',
+  \`score\` INT DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO \`users\` (\`name\`, \`city\`, \`score\`) VALUES
+  ('张三', '上海', 92),
+  ('李四', '北京', 85),
+  ('王五', '广州', 78),
+  ('赵六', '上海', 96);
+
+-- 按城市统计人数与平均分
+SELECT \`city\`, COUNT(*) AS \`人数\`, AVG(\`score\`) AS \`平均分\`
+FROM \`users\`
+GROUP BY \`city\`
+ORDER BY \`平均分\` DESC;
+
+-- 查询高分用户（MySQL 的 LIMIT 偏移写法）
+SELECT \`name\`, \`score\`
+FROM \`users\`
+WHERE \`score\` >= 90
+ORDER BY \`score\` DESC
+LIMIT 0, 10;
+`,
+  },
+  {
     id: 'html',
     name: 'HTML5',
     monogram: '</>',

@@ -41,7 +41,7 @@ export default function Home() {
                 .includes(keyword)
             : true
         ),
-      })),
+      })).filter((group) => group.items.length > 0),
     [keyword]
   );
   const matched = groups.reduce((sum, group) => sum + group.items.length, 0);
@@ -95,34 +95,19 @@ export default function Home() {
               <span className="section-count">{group.items.length} 个工具</span>
             </div>
 
-            {group.items.length > 0 ? (
-              <div className="tool-grid">
-                {group.items.map((item) => (
-                  <ToolCard item={item} key={item.id} />
-                ))}
-              </div>
-            ) : (
-              <div className="empty-state small">
-                <p>没有找到匹配「{query.trim()}」的语言</p>
-              </div>
-            )}
+            <div className="tool-grid">
+              {group.items.map((item) => (
+                <ToolCard item={item} key={item.id} />
+              ))}
+            </div>
           </section>
         ))}
 
-        <section className="home-note">
-          <div>
-            <h3>云端沙箱执行</h3>
-            <p>代码通过 Judge0 CE 公共接口在隔离容器中运行，支持标准输入，输出实时回传。</p>
+        {matched === 0 && (
+          <div className="empty-state small">
+            <p>没有找到匹配「{query.trim()}」的语言</p>
           </div>
-          <div>
-            <h3>纯静态部署</h3>
-            <p>站点托管在 GitHub Pages，不含任何自建后端，打开链接即可使用。</p>
-          </div>
-          <div>
-            <h3>代码本地留存</h3>
-            <p>编辑内容自动保存在浏览器本地，刷新或下次打开都能继续编辑。</p>
-          </div>
-        </section>
+        )}
       </main>
 
       <footer className="site-foot">
